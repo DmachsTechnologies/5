@@ -1,0 +1,180 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "System user account",
+      "type": "object",
+      "properties": {
+        "role": { "type": "string", "enum": ["student", "mti", "admin", "instructor"] },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "mobile": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "blocked"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "deviceToken": { "type": "string" }
+      },
+      "required": ["role", "name", "email", "mobile", "status", "createdAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Student profile data",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "wishlist": { "type": "array", "items": { "type": "string" } },
+        "profileData": {
+          "type": "object",
+          "properties": {
+            "address": { "type": "string" },
+            "education": { "type": "string" },
+            "dob": { "type": "string" },
+            "profileImage": { "type": "string" },
+            "documents": {
+              "type": "object",
+              "properties": {
+                "doc1": { "type": "string" },
+                "doc2": { "type": "string" },
+                "doc3": { "type": "string" }
+              }
+            }
+          }
+        }
+      },
+      "required": ["userId", "wishlist"]
+    },
+    "MTI": {
+      "title": "MTI",
+      "description": "Maritime Training Institute profile",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "instituteName": { "type": "string" },
+        "mtiNumber": { "type": "string" },
+        "address": { "type": "string" },
+        "city": { "type": "string" },
+        "state": { "type": "string" },
+        "pin": { "type": "string" },
+        "verificationStatus": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "status": { "type": "string", "enum": ["active", "hidden"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "instituteName", "mtiNumber", "address", "city", "state", "pin", "verificationStatus", "status", "createdAt"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Course offered by MTI",
+      "type": "object",
+      "properties": {
+        "mtiId": { "type": "string" },
+        "courseName": { "type": "string" },
+        "duration": { "type": "string" },
+        "eligibility": { "type": "string" },
+        "fee": { "type": "number" },
+        "seatsAvailable": { "type": "number" },
+        "commencementDate": { "type": "string" },
+        "description": { "type": "string" },
+        "additionalDetails": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "hidden"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["mtiId", "courseName", "duration", "eligibility", "fee", "seatsAvailable", "createdAt"]
+    },
+    "Application": {
+      "title": "Application",
+      "description": "Student application for a course",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string" },
+        "courseId": { "type": "string" },
+        "mtiId": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected"] },
+        "paymentStatus": { "type": "string", "enum": ["paid", "unpaid"] },
+        "appliedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "courseId", "mtiId", "status", "paymentStatus", "appliedAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Payment record",
+      "type": "object",
+      "properties": {
+        "applicationId": { "type": "string" },
+        "amount": { "type": "number" },
+        "mode": { "type": "string", "enum": ["online", "offline"] },
+        "status": { "type": "string", "enum": ["success", "failed", "pending"] },
+        "transactionReference": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["applicationId", "amount", "mode", "status", "transactionReference", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "In-app notification",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "sentBy": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "deliveryStatus": { "type": "string", "enum": ["delivered", "failed"] }
+      },
+      "required": ["userId", "sentBy", "title", "message", "read", "createdAt", "deliveryStatus"]
+    },
+    "MTIRequest": {
+      "title": "MTIRequest",
+      "description": "Action request from MTI to Admin",
+      "type": "object",
+      "properties": {
+        "mtiId": { "type": "string" },
+        "requestType": { "type": "string", "enum": ["PROFILE_UPDATE", "COURSE_ADD", "COURSE_UPDATE", "COURSE_DELETE"] },
+        "targetId": { "type": "string" },
+        "payload": { "type": "object" },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED", "HOLD"] },
+        "adminRemark": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["mtiId", "requestType", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "CourseQuery": {
+      "title": "CourseQuery",
+      "description": "Student inquiry for a course",
+      "type": "object",
+      "properties": {
+        "courseId": { "type": "string" },
+        "mtiId": { "type": "string" },
+        "studentId": { "type": "string" },
+        "message": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["courseId", "mtiId", "studentId", "message", "createdAt"]
+    },
+    "Document": {
+      "title": "Document",
+      "description": "Institute document",
+      "type": "object",
+      "properties": {
+        "mtiId": { "type": "string" },
+        "documentType": { "type": "string" },
+        "fileUrl": { "type": "string" },
+        "verified": { "type": "boolean" }
+      },
+      "required": ["mtiId", "documentType", "fileUrl", "verified"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": { "schema": "User", "description": "User accounts" },
+    "students/{studentId}": { "schema": "Student", "description": "Student profiles" },
+    "mtis/{mtiId}": { "schema": "MTI", "description": "MTI profiles" },
+    "courses/{courseId}": { "schema": "Course", "description": "Courses offered" },
+    "applications/{applicationId}": { "schema": "Application", "description": "Course applications" },
+    "payments/{paymentId}": { "schema": "Payment", "description": "Payment records" },
+    "notifications/{notificationId}": { "schema": "Notification", "description": "System notifications" },
+    "mti_requests/{requestId}": { "schema": "MTIRequest", "description": "MTI modification requests" },
+    "course_queries/{queryId}": { "schema": "CourseQuery", "description": "Course inquiries" },
+    "documents/{documentId}": { "schema": "Document", "description": "Institute documents" }
+  }
+}

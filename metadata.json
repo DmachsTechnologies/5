@@ -1,0 +1,8 @@
+{
+  "name": "NavEd - Maritime Education Portal",
+  "description": "A comprehensive maritime education platform for students, institutes (MTIs), and administrators to manage courses, applications, and certifications.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
